@@ -1,18 +1,26 @@
-﻿using System;
-using System.IO;
-using System.IO.Compression;
+﻿using System.IO.Compression;
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
         Console.WriteLine("🔧 Starting Publish Folder Zipping Tool...");
 
         string solutionPath = Directory.GetCurrentDirectory();
         Console.WriteLine($"📂 Current solution folder: {solutionPath}");
 
-        string publishPath = Path.Combine(solutionPath, "Server", "bin", "Release", "net8.0", "publish");
-        Console.WriteLine($"📦 Publish folder: {publishPath}");
+        // Accept publish path as command-line argument or use default
+        string publishPath;
+        if (args.Length > 0 && !string.IsNullOrWhiteSpace(args[0]))
+        {
+            publishPath = args[0];
+            Console.WriteLine($"📦 Using custom publish folder: {publishPath}");
+        }
+        else
+        {
+            publishPath = Path.Combine(solutionPath, "Server", "bin", "Release", "net8.0", "publish");
+            Console.WriteLine($"📦 Using default publish folder: {publishPath}");
+        }
 
         if (!Directory.Exists(publishPath))
         {
